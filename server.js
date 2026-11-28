@@ -33,7 +33,6 @@ async function start() {
   await products.init(SEED_PRODUCTS);
   await enquiries.init(SEED_ENQUIRIES);
 
-  // Health
   app.get('/api/health', async (req, res) => {
     try {
       res.json({ ok: true });
@@ -42,11 +41,14 @@ async function start() {
     }
   });
 
-  // Users
   app.get('/api/users', async (req, res) => {
     try {
       const list = await users.list();
-      res.json(list);
+      const safeList = list.map(user => {
+        const { password, ...safe } = user;
+        return safe;
+      });
+      res.json(safeList);
     } catch (e) {
       res.status(500).json({ error: 'internal error' });
     }
@@ -56,7 +58,8 @@ async function start() {
     try {
       const { fullName, email, password } = req.body;
       const created = await users.create({ fullName, email, password });
-      res.status(201).json(created);
+      const { password: _, ...userWithoutPassword } = created;
+      res.status(201).json(userWithoutPassword);
     } catch (e) {
       res.status(400).json({ error: 'Bad Request or Duplicate email' });
     }
@@ -70,7 +73,8 @@ async function start() {
         res.status(404).json({ error: 'User not found' });
         return;
       }
-      res.json(user);
+      const { password, ...safe } = user;
+      res.json(safe);
     } catch (e) {
       res.status(500).json({ error: 'internal error' });
     }
@@ -85,7 +89,8 @@ async function start() {
         res.status(404).json({ error: 'User not found' });
         return;
       }
-      res.json(updated);
+      const { password: _, ...safe } = updated;
+      res.json(safe);
     } catch (e) {
       res.status(500).json({ error: 'internal error' });
     }
@@ -105,7 +110,6 @@ async function start() {
     }
   });
 
-  // Login
   app.post('/api/login', async (req, res) => {
     try {
       const { email, password } = req.body;
@@ -122,7 +126,6 @@ async function start() {
     }
   });
 
-  // Products
   app.get('/api/products', async (req, res) => {
     try {
       const list = await products.list();
@@ -185,7 +188,6 @@ async function start() {
     }
   });
 
-  // Enquiries
   app.get('/api/enquiries', async (req, res) => {
     try {
       const list = await enquiries.list();
@@ -205,7 +207,6 @@ async function start() {
     }
   });
 
-  // 404 catch-all
   app.get('/api/*', (req, res) => {
     res.status(404).json({ error: 'Resource not found' });
   });
@@ -222,7 +223,6 @@ async function start() {
     res.status(404).json({ error: 'Resource not found' });
   });
 
-  // Error handler
   app.use((err, req, res, _next) => {
     console.error(err.stack);
     res.status(500).json({ error: 'Internal Server Error' });
