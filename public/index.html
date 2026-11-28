@@ -1,164 +1,230 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BeraTech – Software Innovation</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#f8faff;color:#1a1f36}
-header{position:sticky;top:0;z-index:100;background:#0b1a3a;color:#fff;padding:.8rem 2rem;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.1)}
-header .logo{font-weight:800;font-size:1.5rem;letter-spacing:-.5px}
-header .logo span{color:#3b82f6}
-nav a{color:#d0d9f0;text-decoration:none;margin-left:1.5rem;font-weight:500;font-size:.95rem;transition:color .2s}
-nav a:hover{color:#3b82f6}
-.hero{background:linear-gradient(135deg,#0b1a3a 0%,#1a3b6b 100%);color:#fff;padding:5rem 2rem 4rem;text-align:center}
-.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;margin-bottom:1rem}
-.hero h1 span{color:#3b82f6}
-.hero p{font-size:clamp(1rem,2.5vw,1.3rem);max-width:650px;margin:0 auto 2rem;color:#b0c4e8;line-height:1.6}
-.hero .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:.75rem 2rem;border-radius:40px;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-size:1rem}
-.btn-primary{background:#3b82f6;color:#fff}
-.btn-primary:hover{background:#2563eb;transform:translateY(-2px);box-shadow:0 6px 20px rgba(59,130,246,.35)}
-.btn-outline{background:transparent;border:2px solid #3b82f6;color:#fff}
-.btn-outline:hover{background:#3b82f6;color:#fff}
-.btn-white{background:#fff;color:#0b1a3a}
-.btn-white:hover{background:#e6edff}
-.container{max-width:1200px;margin:0 auto;padding:3rem 1.5rem}
-.section-title{font-size:2rem;font-weight:700;margin-bottom:1rem;color:#0b1a3a}
-.section-sub{color:#5b6f8c;margin-bottom:2.5rem;font-size:1.05rem}
-.badge{background:#e6f0ff;color:#1a4b8c;padding:.2rem .8rem;border-radius:30px;font-size:.8rem;font-weight:600}
-.products-grid,.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
-.card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;border:1px solid #eef2f9}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
-.card h3{font-size:1.2rem;color:#0b1a3a;margin-bottom:.3rem}
-.card .price{font-weight:700;color:#3b82f6;font-size:1.2rem;margin:.5rem 0}
-.card .category{color:#5b6f8c;font-size:.85rem;background:#f0f4fe;display:inline-block;padding:.2rem .7rem;border-radius:30px}
-.card p{color:#4a5a78;font-size:.95rem;line-height:1.5;margin-top:.4rem}
-.team-card{text-align:center;padding:2rem 1.5rem}
-.team-card .avatar{width:80px;height:80px;border-radius:50%;background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;margin:0 auto 1rem}
-.team-card h3{font-size:1.2rem}
-.team-card .role{color:#3b82f6;font-weight:600;font-size:.9rem;margin:.2rem 0 .5rem}
-.form-card{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eef2f9;max-width:500px;margin:1rem auto}
-.form-card h3{font-size:1.3rem;margin-bottom:.5rem}
-.form-card input,.form-card textarea{width:100%;padding:.8rem 1rem;border:1px solid #dce3ef;border-radius:10px;font-size:.95rem;margin-bottom:.8rem;font-family:inherit;transition:border .2s}
-.form-card input:focus,.form-card textarea:focus{border-color:#3b82f6;outline:none;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
-.form-card textarea{resize:vertical;min-height:80px}
-.form-card .btn{width:100%;margin-top:.3rem}
-.form-row{display:flex;gap:1rem;flex-wrap:wrap}
-.form-row > *{flex:1;min-width:200px}
-#status-badge{position:fixed;top:1rem;right:1rem;z-index:200;padding:.4rem 1rem;border-radius:30px;font-size:.85rem;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.1);transition:all .3s}
-.status-on{background:#d1fae5;color:#065f46}
-.status-off{background:#ffe4e6;color:#9f1239}
-.msg{font-size:.9rem;padding:.5rem 0;font-weight:500}
-.msg.success{color:#059669}
-.msg.error{color:#dc2626}
-footer{background:#0b1a3a;color:#b0c4e8;text-align:center;padding:2rem;font-size:.9rem}
-footer strong{color:#fff}
-@media(max-width:768px){
-header{padding:.6rem 1rem;flex-wrap:wrap;gap:.5rem}
-nav a{margin-left:1rem;font-size:.85rem}
-.hero{padding:3rem 1rem}
-.container{padding:2rem 1rem}
-.section-title{font-size:1.6rem}
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>BeraTech – Software Innovation</title> <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet"> <style> *{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth} body{font-family:'Inter',sans-serif;background:#f8faff;color:#1a1f36} header{position:sticky;top:0;z-index:100;background:#0b1a3a;color:#fff;padding:.8rem 2rem;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.1)} header .logo{font-weight:800;font-size:1.5rem;letter-spacing:-.5px} header .logo span{color:#3b82f6} nav{display:flex;align-items:center;flex-wrap:wrap;gap:1.25rem} nav a{color:#d0d9f0;text-decoration:none;font-weight:500;font-size:.95rem;transition:color .2s} nav a:hover{color:#3b82f6} .hero{background:linear-gradient(135deg,#0b1a3a 0%,#1a3b6b 100%);color:#fff;padding:5rem 2rem 4rem;text-align:center} .hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;margin-bottom:1rem} .hero h1 span{color:#3b82f6} .hero p{font-size:clamp(1rem,2.5vw,1.3rem);max-width:650px;margin:0 auto 2rem;color:#b0c4e8;line-height:1.6} .hero .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap} .btn{display:inline-block;padding:.75rem 2rem;border-radius:40px;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-size:1rem} .btn-primary{background:#3b82f6;color:#fff} .btn-primary:hover{background:#2563eb;transform:translateY(-2px);box-shadow:0 6px 20px rgba(59,130,246,.35)} .btn-outline{background:transparent;border:2px solid #3b82f6;color:#fff} .btn-outline:hover{background:#3b82f6;color:#fff} .btn-sm{padding:.45rem 1rem;font-size:.85rem;border-radius:20px} .container{max-width:1200px;margin:0 auto;padding:3rem 1.5rem} .section-title{font-size:2rem;font-weight:700;margin-bottom:.75rem;color:#0b1a3a} .section-sub{color:#5b6f8c;margin-bottom:2rem;font-size:1.05rem} .stats-row{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1rem} .stat-box{flex:1;min-width:200px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid #eef2f9;box-shadow:0 2px 10px rgba(0,0,0,.04)} .stat-box h3{color:#0b1a3a;font-size:1.75rem;margin-bottom:.35rem} .stat-box p{color:#4a5a78;font-size:.95rem;line-height:1.5} .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:1.5rem} .service-card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eef2f9} .service-icon{font-size:1.6rem;margin-bottom:.6rem} .service-card h3{font-size:1.15rem;color:#0b1a3a;margin-bottom:.4rem} .service-card p{color:#4a5a78;font-size:.95rem;line-height:1.5} .products-grid,.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:1rem} .card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;border:1px solid #eef2f9} .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.08)} .card h3{font-size:1.2rem;color:#0b1a3a;margin-bottom:.3rem} .card .price{font-weight:700;color:#3b82f6;font-size:1.2rem;margin:.5rem 0} .card .category{color:#5b6f8c;font-size:.85rem;background:#f0f4fe;display:inline-block;padding:.2rem .7rem;border-radius:30px} .card p{color:#4a5a78;font-size:.95rem;line-height:1.5;margin-top:.4rem} .team-card{text-align:center;padding:2rem 1.5rem} .team-card .avatar{width:72px;height:72px;border-radius:50%;background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;margin:0 auto 1rem} .team-card .role{color:#3b82f6;font-weight:600;font-size:.9rem;margin:.25rem 0 .5rem} .auth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;margin-top:1rem} .form-card{background:#fff;border-radius:16px;padding:1.75rem;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eef2f9} .form-card h3{font-size:1.25rem;color:#0b1a3a;margin-bottom:.75rem} .form-card input,.form-card textarea{width:100%;padding:.8rem 1rem;border:1px solid #dce3ef;border-radius:10px;font-size:.95rem;margin-bottom:.8rem;font-family:inherit;transition:border .2s} .form-card input:focus,.form-card textarea:focus{border-color:#3b82f6;outline:none;box-shadow:0 0 0 3px rgba(59,130,246,.15)} .form-card textarea{resize:vertical;min-height:90px} .form-card .btn{width:100%;margin-top:.2rem} .auth-banner{background:#fff;border:1px solid #dce3ef;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem} #status-badge{position:fixed;top:1rem;right:1rem;z-index:200;padding:.4rem 1rem;border-radius:30px;font-size:.85rem;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.12)} .status-on{background:#d1fae5;color:#065f46} .status-off{background:#ffe4e6;color:#9f1239} .msg{font-size:.9rem;padding:.5rem 0;font-weight:500;min-height:1.4rem} .msg.success{color:#059669} .msg.error{color:#dc2626} footer{background:#0b1a3a;color:#b0c4e8;text-align:center;padding:2rem 1rem;font-size:.9rem;margin-top:3rem} footer strong{color:#fff} @media(max-width:768px){ header{padding:.6rem 1rem;flex-wrap:wrap;gap:.5rem} nav{gap:.8rem} nav a{font-size:.85rem} .hero{padding:3rem 1rem} .container{padding:2rem 1rem} .section-title{font-size:1.6rem} } </style> </head> <body> <div id="status-badge" class="status-off" data-bera-health>API offline</div> <header> <div class="logo">Bera<span>Tech</span></div> <nav> <a href="#about">About</a> <a href="#services">Services</a> <a href="#products">Products</a> <a href="#team">Team</a> <a href="#contact">Contact</a> <a href="#auth" id="navLoginLink">Login</a> </nav> </header> <section class="hero"> <h1>Innovate with <span>BeraTech</span></h1> <p>We build enterprise software that powers businesses across Africa. From smart logistics to financial platforms — our team delivers.</p> <div class="btns"> <a href="#products" class="btn btn-primary">Explore Products</a> <a href="#contact" class="btn btn-outline">Get in Touch</a> </div> </section> <section id="about" class="container"> <h2 class="section-title">About BeraTech</h2> <p class="section-sub">Headquartered in Nairobi, BeraTech develops cutting-edge software products for corporates and governments. Our mission is to accelerate digital transformation with secure, scalable solutions.</p> <div class="stats-row"> <div class="stat-box"><h3>100+</h3><p>Certified professionals working with modern technologies.</p></div> <div class="stat-box"><h3>10+</h3><p>Successful projects delivering value to clients in various sectors.</p></div> <div class="stat-box"><h3>100k+</h3><p>Automated processes streamlining operations for businesses of all sizes.</p></div> </div> </section> <section id="services" class="container"> <h2 class="section-title">Our Services</h2> <p class="section-sub">We provide end-to-end software development and digital transformation services.</p> <div class="services-grid"> <div class="service-card"><div class="service-icon">🔒</div><h3>Cybersecurity Solutions</h3><p>Advanced threat detection, penetration testing, and security audits for enterprise systems.</p></div> <div class="service-card"><div class="service-icon">☁️</div><h3>Cloud Infrastructure</h3><p>Scalable cloud architecture, migration, and managed services on AWS, Azure, and GCP.</p></div> <div class="service-card"><div class="service-icon">🤖</div><h3>AI &amp; Automation</h3><p>Intelligent process automation, machine learning models, and predictive analytics.</p></div> <div class="service-card"><div class="service-icon">📱</div><h3>Mobile &amp; Web Apps</h3><p>Cross-platform applications with modern UI/UX and CI/CD pipelines.</p></div> </div> </section> <section id="products" class="container"> <h2 class="section-title">Our Products</h2> <p class="section-sub">Enterprise platforms engineered for reliability and scale.</p> <div id="productsList" class="products-grid" data-bera-list="products"><p>Loading products…</p></div> </section> <section id="team" class="container"> <h2 class="section-title">Leadership &amp; Team</h2> <p class="section-sub">Experienced engineers and architects driving BeraTech forward.</p> <div id="teamList" class="team-grid" data-bera-list="team"> <div class="card team-card"><div class="avatar">BB</div><h3>Bruce Bera</h3><div class="role">Lead Developer</div><p>Architecting resilient distributed systems and enterprise software platforms.</p></div> </div> </section> <section id="auth" class="container"> <h2 class="section-title">Account Access</h2> <p class="section-sub">Sign in to your BeraTech account or register a new profile.</p> <div class="auth-banner"> <div id="authStatus" data-bera-auth-status>Not signed in</div> <button type="button" id="logoutBtn" class="btn btn-primary btn-sm" style="display:none">Logout</button> </div> <div class="auth-grid" id="authForms"> <form id="registerForm" class="form-card" data-bera-form="register"> <h3>Create Account</h3> <input type="text" name="name" id="regName" placeholder="Full Name" required> <input type="email" name="email" id="regEmail" placeholder="Email Address" required> <input type="password" name="password" id="regPassword" placeholder="Password" required> <button type="submit" class="btn btn-primary">Register</button> <div id="registerMsg" class="msg"></div> </form> <form id="loginForm" class="form-card" data-bera-form="login"> <h3>Sign In</h3> <input type="email" name="email" id="loginEmail" placeholder="Email Address" required> <input type="password" name="password" id="loginPassword" placeholder="Password" required> <button type="submit" class="btn btn-primary">Login</button> <div id="loginMsg" class="msg"></div> </form> </div> </section> <section id="contact" class="container"> <h2 class="section-title">Contact Us</h2> <p class="section-sub">Ready to transform your business? Reach out to our team.</p> <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start"> <div style="flex:1;min-width:280px"> <form id="contactForm" class="form-card" style="max-width:none;margin:0" data-bera-form="enquiries"> <h3>Send an Enquiry</h3> <input type="text" name="name" id="enquiryName" placeholder="Your Name" required> <input type="email" name="email" id="enquiryEmail" placeholder="Your Email" required> <textarea name="message" id="enquiryMessage" placeholder="Your Message" rows="4" required></textarea> <button type="submit" class="btn btn-primary">Send Message</button> <div id="contactMsg" class="msg"></div> </form> </div> <div class="card" style="flex:1;min-width:280px"> <h3>Direct Contact &amp; Office</h3> <p><strong>Lead Developer:</strong> Bruce Bera</p> <p><strong>Phone:</strong> 0116 763755</p> <p>📍 Nairobi, Kenya</p> <p>📧 info@beratech.com</p> <p>📞 +254 700 123 456</p> <p>🕐 Mon-Fri: 8:00 AM - 6:00 PM EAT</p> </div> </div> </section> <footer> <p>&copy; 2026 <strong>BeraTech</strong>. All rights reserved.</p> </footer> <script> const statusBadge = document.getElementById('status-badge'); const productsList = document.getElementById('productsList'); const teamList = document.getElementById('teamList'); const authStatus = document.getElementById('authStatus'); const logoutBtn = document.getElementById('logoutBtn'); const loginEmailInput = document.getElementById('loginEmail'); const navLoginLink = document.getElementById('navLoginLink'); function setMsg(el, text, isError) { el.textContent = text; el.className = 'msg ' + (isError ? 'error' : 'success'); } function renderAuthState(user) { if (user && (user.name || user.email)) { const label = user.name || user.email; authStatus.textContent = 'Signed in as ' + label; logoutBtn.style.display = 'inline-block'; } else { authStatus.textContent = 'Not signed in'; logoutBtn.style.display = 'none'; } } async function checkHealth() { try { const res = await fetch('api/health'); if (res.ok) { statusBadge.textContent = 'API online'; statusBadge.className = 'status-on'; } else { statusBadge.textContent = 'API offline'; statusBadge.className = 'status-off'; } } catch (_) { statusBadge.textContent = 'API offline'; statusBadge.className = 'status-off'; } } async function loadProducts() { try { const res = await fetch('api/products'); if (!res.ok) throw new Error('Failed to load products'); const data = await res.json(); const items = Array.isArray(data) ? data : (data.products || data.items || []); if (!items.length) { productsList.innerHTML = '<div class="card"><p>No products available yet.</p></div>'; return; } productsList.innerHTML = items.map(p => ` <div class="card"> ${p.category ? `<span class="category">${escapeHtml(p.category)}</span>` : ''} <h3>${escapeHtml(p.name || p.title || 'Product')}</h3> ${p.price !== undefined && p.price !== null ? `<div class="price">${escapeHtml(String(p.price))}</div>` : ''} <p>${escapeHtml(p.description || '')}</p> </div> `).join(''); } catch (err) { productsList.innerHTML = `<div class="card"><p class="msg error">Unable to load products: ${escapeHtml(err.message)}</p></div>`; } } async function loadTeam() { try { const res = await fetch('api/team'); if (!res.ok) return; const data = await res.json(); const members = Array.isArray(data) ? data : (data.team || data.items || []); if (!members.length) return; teamList.innerHTML = members.map(m => { const name = m.name || 'Team Member'; const initials = name.split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase(); return ` <div class="card team-card"> <div class="avatar">${escapeHtml(initials || 'BT')}</div> <h3>${escapeHtml(name)}</h3> ${m.role ? `<div class="role">${escapeHtml(m.role)}</div>` : ''} <p>${escapeHtml(m.bio || m.description || '')}</p> </div> `; }).join(''); } catch (_) {} } function escapeHtml(str) { return String(str) .replace(/&/g, '&amp;') .replace(/</g, '&lt;') .replace(/>/g, '&gt;') .replace(/"/g, '&quot;'); } document.getElementById('registerForm').addEventListener('submit', async function (e) { e.preventDefault(); const msgEl = document.getElementById('registerMsg'); const payload = { name: document.getElementById('regName').value.trim(), email: document.getElementById('regEmail').value.trim(), password: document.getElementById('regPassword').value }; try { const res = await fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await res.json().catch(() => ({})); if (!res.ok) { setMsg(msgEl, data.error || data.message || 'Registration failed (' + res.status + ').', true); return; } setMsg(msgEl, data.message || 'Account registered successfully.', false); this.reset(); } catch (err) { setMsg(msgEl, 'Network error: ' + err.message, true); } }); document.getElementById('loginForm').addEventListener('submit', async function (e) { e.preventDefault(); const msgEl = document.getElementById('loginMsg'); const payload = { email: document.getElementById('loginEmail').value.trim(), password: document.getElementById('loginPassword').value }; try { const res = await fetch('api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await res.json().catch(() => ({})); if (!res.ok) { setMsg(msgEl, data.error || data.message || 'Login failed (' + res.status + ').', true); return; } const userObj = data.user || { name: data.name, email: data.email || payload.email }; if (data.token) localStorage.setItem('beratech_token', data.token); localStorage.setItem('beratech_user', JSON.stringify(userObj)); renderAuthState(userObj); setMsg(msgEl, data.message || 'Logged in successfully.', false); this.reset(); } catch (err) { setMsg(msgEl, 'Network error: ' + err.message, true); } }); logoutBtn.addEventListener('click', function () { localStorage.removeItem('beratech_token'); localStorage.removeItem('beratech_user'); renderAuthState(null); setMsg(document.getElementById('loginMsg'), 'Signed out.', false); }); navLoginLink.addEventListener('click', function () { const authSection = document.getElementById('auth'); if (authSection) { authSection.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => loginEmailInput && loginEmailInput.focus(), 250); } }); document.getElementById('contactForm').addEventListener('submit', async function (e) { e.preventDefault(); const msgEl = document.getElementById('contactMsg'); const payload = { name: document.getElementById('enquiryName').value.trim(), email: document.getElementById('enquiryEmail').value.trim(), message: document.getElementById('enquiryMessage').value.trim() }; try { const res = await fetch('api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await res.json().catch(() => ({})); if (!res.ok) { setMsg(msgEl, data.error || data.message || 'Failed to send enquiry (' + res.status + ').', true); return; } setMsg(msgEl, data.message || 'Enquiry sent successfully.', false); this.reset(); } catch (err) { setMsg(msgEl, 'Network error: ' + err.message, true); } }); (function init() { try { const savedUser = localStorage.getItem('beratech_user'); if (savedUser) renderAuthState(JSON.parse(savedUser)); } catch (_) {} checkHealth(); loadProducts(); loadTeam(); })(); </script> <script data-bera-wiring="1">
+(function () {
+'use strict';
+function beraHealth() { return fetch('api/health').then(function (r) { if (!r.ok) { throw new Error('offline'); } return r.json().catch(function () { return null; }); }); }
+function beraLoad_users() { return fetch('api/users').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_users(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_products() { return fetch('api/products').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_products(data) { return fetch('api/products', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_enquiries() { return fetch('api/enquiries').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_enquiries(data) { return fetch('api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLogin(data) { return fetch('api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraRegister(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+var BERA_LOADERS = { "users": beraLoad_users, "products": beraLoad_products, "enquiries": beraLoad_enquiries };
+var BERA_CREATORS = { "users": beraCreate_users, "products": beraCreate_products, "enquiries": beraCreate_enquiries };
+var beraHealthCall = beraHealth;
+var beraLoginCall = beraLogin;
+var beraRegisterCall = beraRegister;
+var BERA_WIRING = {"health":true,"resources":[{"seg":"users","title":"Users","fields":[{"name":"email","type":"email","numeric":false},{"name":"fullName","type":"text","numeric":false},{"name":"password","type":"password","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"products","title":"Products","fields":[{"name":"name","type":"text","numeric":false},{"name":"price","type":"number","numeric":true},{"name":"category","type":"text","numeric":false},{"name":"description","type":"text","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"enquiries","title":"Enquiries","fields":[{"name":"name","type":"text","numeric":false},{"name":"email","type":"email","numeric":false},{"name":"message","type":"text","numeric":false}],"hasList":true,"hasCreate":true}],"auth":{"login":true,"register":true,"registerSeg":"users"}};
+
+function beraEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function beraItems(j) { if (Array.isArray(j)) return j; if (j && Array.isArray(j.items)) return j.items; if (j && Array.isArray(j.data)) return j.data; if (j && typeof j === 'object') return [j]; return []; }
+function beraMeta(el) { return String((el && el.id) || '') + ' ' + String((el && el.className) || ''); }
+function beraFindList(seg) {
+  var el = document.querySelector('[data-bera-list="' + seg + '"]');
+  if (el) return el;
+  el = document.getElementById(seg + '-list') || document.getElementById(seg);
+  if (el) return el;
+  try { el = document.querySelector('.' + seg + '-list'); } catch (e) { el = null; }
+  if (el) return el;
+  var tables = document.querySelectorAll('table');
+  for (var i = 0; i < tables.length; i++) {
+    if (beraMeta(tables[i]).toLowerCase().indexOf(seg) >= 0) { var tb = tables[i].querySelector('tbody'); if (tb) return tb; }
+  }
+  var tbs = document.querySelectorAll('tbody');
+  for (var j = 0; j < tbs.length; j++) {
+    var p = tbs[j].parentElement;
+    while (p && p !== document.body) { if (beraMeta(p).toLowerCase().indexOf(seg) >= 0) return tbs[j]; p = p.parentElement; }
+  }
+  return null;
 }
-</style>
-</head>
-<body>
-<div id="status-badge" class="status-off">⟳ checking…</div>
-<header>
-<div class="logo">Bera<span>Tech</span></div>
-<nav>
-<a href="#about">About</a>
-<a href="#products">Products</a>
-<a href="#team">Team</a>
-<a href="#contact">Contact</a>
-<a href="#auth">Login</a>
-</nav>
-</header>
+function beraSection(seg, title) {
+  var s = document.querySelector('section[data-bera-auto="' + seg + '"]');
+  if (s) return s;
+  s = document.createElement('section');
+  s.setAttribute('data-bera-auto', seg);
+  s.innerHTML = '<h2>' + beraEsc(title) + '</h2><div data-bera-host="1"></div>';
+  document.body.appendChild(s);
+  return s;
+}
+function beraRender(res) {
+  var loader = BERA_LOADERS[res.seg];
+  if (!loader) return;
+  loader().then(function (j) {
+    var items = beraItems(j);
+    var host = beraFindList(res.seg);
+    if (!host) host = beraSection(res.seg, res.title).querySelector('[data-bera-host]');
+    if (!host) return;
+    var fields = res.fields.map(function (f) { return f.name; });
+    if (!fields.length && items.length) fields = Object.keys(items[0] || {});
+    if (host.tagName === 'TBODY') {
+      host.innerHTML = items.map(function (it) { return '<tr>' + fields.map(function (f) { return '<td>' + beraEsc(it ? it[f] : '') + '</td>'; }).join('') + '</tr>'; }).join('');
+    } else {
+      host.innerHTML = items.length ? items.map(function (it) { return '<div class="bera-item">' + fields.map(function (f) { return '<div><strong>' + beraEsc(f) + ':</strong> ' + beraEsc(it ? it[f] : '') + '</div>'; }).join('') + '</div>'; }).join('') : '<p>No items yet.</p>';
+    }
+  }).catch(function () {});
+}
+function beraFormValues(form, res) {
+  var data = {};
+  var numeric = {};
+  if (res) res.fields.forEach(function (f) { if (f.numeric) numeric[f.name] = true; });
+  var fd = new FormData(form);
+  fd.forEach(function (v, k) { if (typeof v === 'string') data[k] = (numeric[k] && v !== '' && !isNaN(Number(v))) ? Number(v) : v; });
+  return data;
+}
+function beraSay(form, msg, ok) {
+  var el = form.querySelector('[data-bera-status]');
+  if (!el && form.parentElement) {
+    var near = form.parentElement.querySelector('[data-bera-status]');
+    if (near && !near.closest('form')) el = near;
+  }
+  if (!el) { el = document.createElement('p'); el.setAttribute('data-bera-status', '1'); form.appendChild(el); }
+  el.textContent = msg;
+  el.style.color = ok ? 'green' : 'red';
+}
+function beraFindCreateForm(res) {
+  var f = document.querySelector('form[data-bera-form="' + res.seg + '"]') || document.getElementById(res.seg + '-form');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) {
+    var meta = (beraMeta(forms[i]) + ' ' + String(forms[i].getAttribute('action') || '')).toLowerCase();
+    if (meta.indexOf(res.seg) >= 0) return forms[i];
+  }
+  return null;
+}
+function beraBuildForm(res) {
+  var form = document.createElement('form');
+  form.setAttribute('data-bera-form', res.seg);
+  form.innerHTML = res.fields.map(function (f) { return '<label>' + beraEsc(f.name) + ' <input name="' + beraEsc(f.name) + '" type="' + f.type + '"></label> '; }).join('') + '<button type="submit">Save</button>';
+  return form;
+}
+function beraWireCreate(res, form) {
+  var create = BERA_CREATORS[res.seg];
+  if (!create || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    create(beraFormValues(form, res)).then(function () { beraSay(form, 'Saved', true); try { form.reset(); } catch (e) {} beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Save failed'), false); });
+  });
+}
+function beraFormMentions(form, re) {
+  var meta = (beraMeta(form) + ' ' + String(form.getAttribute('action') || '')).toLowerCase();
+  return re.test(meta);
+}
+function beraHasPassword(form) { return !!form.querySelector('input[type="password"]'); }
+function beraFindRegisterForm() {
+  var f = document.querySelector('form[data-bera-form="register"]') || document.getElementById('register-form') || document.getElementById('registerForm');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) { if (beraFormMentions(forms[i], /register|sign[-_ ]?up/) && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraFindLoginForm(registerForm) {
+  var f = document.querySelector('form[data-bera-form="login"]') || document.getElementById('login-form') || document.getElementById('loginForm');
+  if (f && f !== registerForm) return f;
+  var forms = document.querySelectorAll('form');
+  var i;
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i]) && beraFormMentions(forms[i], /login|sign[-_ ]?in/)) return forms[i]; }
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraAuthValues(form) {
+  var data = beraFormValues(form, null);
+  if (data.email === undefined || data.password === undefined) {
+    var inputs = form.querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) {
+      var type = String(inputs[i].getAttribute('type') || 'text').toLowerCase();
+      var hint = (String(inputs[i].name || '') + ' ' + String(inputs[i].id || '')).toLowerCase();
+      if (type === 'password' && data.password === undefined) data.password = inputs[i].value;
+      else if ((type === 'email' || /email|user/.test(hint)) && data.email === undefined) data.email = inputs[i].value;
+    }
+  }
+  return data;
+}
+function beraWireLogin(form) {
+  if (!beraLoginCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = beraAuthValues(form);
+    beraLoginCall(data).then(function (j) {
+      var user = (j && j.user) || j || {};
+      try { localStorage.setItem('beraUser', JSON.stringify(user)); } catch (e) {}
+      var who = user.email || data.email || user.name || '';
+      var els = document.querySelectorAll('[data-bera-auth-status], #auth-status');
+      for (var i = 0; i < els.length; i++) els[i].textContent = 'Signed in as ' + who;
+      beraSay(form, 'Signed in as ' + who, true);
+    }).catch(function (err) { beraSay(form, String((err && err.message) || err || 'Login failed'), false); });
+  });
+}
+function beraWireRegister(form, res) {
+  if (!beraRegisterCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    beraRegisterCall(beraFormValues(form, res)).then(function () { beraSay(form, 'Registered', true); try { form.reset(); } catch (e) {} if (res) beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Registration failed'), false); });
+  });
+}
+function beraSetHealth(ok) {
+  var els = document.querySelectorAll('[data-bera-health], #health, .health-badge, #health-status');
+  for (var i = 0; i < els.length; i++) els[i].textContent = ok ? 'Online' : 'Offline';
+}
+function beraInitHealth() {
+  if (!BERA_WIRING.health || !beraHealthCall) return;
+  beraHealthCall().then(function () { beraSetHealth(true); }).catch(function () { beraSetHealth(false); });
+}
+function beraInitLists() {
+  BERA_WIRING.resources.forEach(function (res) { if (res.hasList) beraRender(res); });
+}
+function beraInitForms() {
+  var registerForm = BERA_WIRING.auth.register ? beraFindRegisterForm() : null;
+  BERA_WIRING.resources.forEach(function (res) {
+    if (!res.hasCreate) return;
+    var form = beraFindCreateForm(res);
+    if (form && registerForm && form === registerForm) form = null;
+    if (!form) {
+      if (BERA_WIRING.auth.registerSeg === res.seg) return;
+      form = beraBuildForm(res);
+      beraSection(res.seg, res.title).appendChild(form);
+    }
+    beraWireCreate(res, form);
+  });
+}
+function beraInitAuth() {
+  var need = BERA_WIRING.auth;
+  if (!need.login && !need.register) return;
+  var usersRes = null;
+  BERA_WIRING.resources.forEach(function (r) { if (r.seg === need.registerSeg) usersRes = r; });
+  var registerForm = need.register ? beraFindRegisterForm() : null;
+  var loginForm = need.login ? beraFindLoginForm(registerForm) : null;
+  if ((need.register && !registerForm) || (need.login && !loginForm)) {
+    var sec = document.querySelector('section[data-bera-auto="auth"]');
+    if (!sec) { sec = document.createElement('section'); sec.setAttribute('data-bera-auto', 'auth'); sec.innerHTML = '<h2>Account</h2>'; document.body.appendChild(sec); }
+    if (need.register && !registerForm) {
+      registerForm = beraBuildForm(usersRes || { seg: 'register', title: 'Register', fields: [{ name: 'name', type: 'text', numeric: false }, { name: 'email', type: 'email', numeric: false }, { name: 'password', type: 'password', numeric: false }] });
+      registerForm.setAttribute('data-bera-form', 'register');
+      sec.appendChild(registerForm);
+    }
+    if (need.login && !loginForm) {
+      loginForm = document.createElement('form');
+      loginForm.setAttribute('data-bera-form', 'login');
+      loginForm.innerHTML = '<label>email <input name="email" type="email"></label> <label>password <input name="password" type="password"></label> <button type="submit">Login</button>';
+      sec.appendChild(loginForm);
+    }
+  }
+  if (registerForm && need.register) beraWireRegister(registerForm, usersRes);
+  if (loginForm && need.login) beraWireLogin(loginForm);
+}
+function beraInit() {
+  try { beraInitHealth(); } catch (e) {}
+  try { beraInitLists(); } catch (e) {}
+  try { beraInitForms(); } catch (e) {}
+  try { beraInitAuth(); } catch (e) {}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', beraInit); else beraInit();
 
-<section class="hero">
-<h1>Innovate with <span>BeraTech</span></h1>
-<p>We build enterprise software that powers businesses across Africa. From smart logistics to financial platforms — our team delivers.</p>
-<div class="btns">
-<a href="#products" class="btn btn-primary">Explore Products</a>
-<a href="#contact" class="btn btn-outline">Get in Touch</a>
-</div>
-</section>
-
-<section id="about" class="container">
-<h2 class="section-title">About BeraTech</h2>
-<p class="section-sub">Headquartered in Nairobi, BeraTech develops cutting-edge software products for corporates and governments. Our mission is to accelerate digital transformation with secure, scalable solutions.</p>
-<div style="display:flex;gap:2rem;flex-wrap:wrap;margin-top:1rem">
-<div style="flex:1;min-width:200px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid #eef2f9">
-<h3 style="color:#0b1a3a">100+</h3>
-<p style="color{"jsonrpc": "2.0", "method": "method.continue_web_development", "id": "project-A-123", "params": [{"file_text": "</p><div style=\"display:flex;gap:2rem;flex-wrap:wrap;margin-top:1rem\"><div style=\"flex:1;min-width:200px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid #eef2f9\"><h3 style=\"color:#0b1a3a\">100+</h3><p style=\"color:#0b1a3a\">Certified professionals working with modern technologies.</p></div><div style=\"flex:1;min-width:200px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid #eef2f9\"><h3 style=\"color:#0b1a3a\">10+</h3><p style=\"color:#0b1a3a\">Successful projects delivering value to clients in various sectors.</p></div><div style=\"flex:1;min-width:200px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid #eef2f9\"><h3 style=\"color:#0b1a3a\">100k+</h3><p style=\"color:#0b1a3a\">Automated processes streamlining operations for businesses of all sizes.</p></div></div>"; "filename": "site.css"}]}</section>
-<section id="services" class="container">
-<h2 class="section-title">Our Services</h2>
-<p class="section-sub">We provide end-to-end software development and digital transformation services.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-top:2rem">
-<div class="service-card">
-<div class="service-icon">🔒</div>
-<h3>Cybersecurity Solutions</h3>
-<p>Advanced threat detection, penetration testing, and security audits for enterprise systems.</p>
-</div>
-<div class="service-card">
-<div class="service-icon">☁️</div>
-<h3>Cloud Infrastructure</h3>
-<p>Scalable cloud architecture, migration, and managed services on AWS, Azure, and GCP.</p>
-</div>
-<div class="service-card">
-<div class="service-icon">🤖</div>
-<h3>AI & Automation</h3>
-<p>Intelligent process automation, machine learning models, and predictive analytics.</p>
-</div>
-<div class="service-card">
-<div class="service-icon">📱</div>
-<h3>Mobile & Web Apps</h3>
-<p>Cross-platform applications with modern UI/UX and CI/CD pipelines.</p>
-</div>
-</div>
-</section>
-<section id="contact" class="container">
-<h2 class="section-title">Contact Us</h2>
-<p class="section-sub">Ready to transform your business? Reach out to our team.</p>
-<div style="display:flex;gap:2rem;flex-wrap:wrap;margin-top:2rem">
-<div style="flex:1;min-width:280px">
-<form id="contactForm" style="display:flex;flex-direction:column;gap:1rem">
-<input type="text" placeholder="Your Name" required style="padding:0.8rem;border:1px solid #ccc;border-radius:8px;font-size:1rem">
-<input type="email" placeholder="Your Email" required style="padding:0.8rem;border:1px solid #ccc;border-radius:8px;font-size:1rem">
-<textarea placeholder="Your Message" rows="4" required style="padding:0.8rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;resize:vertical"></textarea>
-<button type="submit" style="background:#0b1a3a;color:white;padding:0.8rem 2rem;border:none;border-radius:8px;font-size:1rem;cursor:pointer;font-weight:600">Send Message</button>
-</form>
-</div>
-<div style="flex:1;min-width:280px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid #eef2f9">
-<h3 style="color:#0b1a3a;margin-top:0">Visit Us</h3>
-<p>📍 Nairobi, Kenya</p>
-<p>📧 info@beratech.com</p>
-<p>📞 +254 700 123 456</p>
-<p>🕐 Mon-Fri: 8:00 AM - 6:00 PM EAT</p>
-</div>
-</div>
-</section>
-<footer style="background:#0b1a3a;color:white;text-align:center;padding:2rem 0;margin-top:4rem">
-<div class="container">
-<p>&copy; 2024 BeraTech. All rights reserved.</p>
-<div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1rem">
-<a href="#" style="color:white;text-decoration:none">Privacy Policy</a>
-<a href="#" style="color:white;text-decoration:none">Terms of Service</a>
-<a href="#" style="color:white;text-decoration:none">LinkedIn</a>
-<a href="#" style="color:white;text-decoration:none">Twitter</a>
-</div>
-</div>
-</footer>
-<script>
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-e.preventDefault();
-alert('Thank you for your message! We will get back to you shortly.');
-this.reset();
-});
+})();
 </script>
-</body>
-</html>
+</body> </html>
